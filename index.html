@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Assetto Corsa Mod Checker</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#111216;color:#f5f3ee}
+*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;padding:46px 23px}h1{font-size:clamp(2rem,6vw,3.6rem);margin:.15em 0;line-height:1;letter-spacing:-.045em}
+.kicker{color:#ffc472;font-weight:800;letter-spacing:.2em;font-size:.75rem}.sub{color:#c8c5bd;max-width:65ch}
+.panel{margin:26px 0;padding:20px;background:#1b1e24;border:1px solid #41444d;border-radius:16px;border-top:3px solid #ffc472}
+.actions,.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}input,button,select,input::file-selector-button{font:inherit}button,input::file-selector-button{background:#ffc472;color:#1c1810;font-weight:800;cursor:pointer}
+button,input,select,input::file-selector-button{border:1px solid #6e737f;border-radius:7px;padding:6px 9px}input[type=file]{max-width:100%;border:0;padding:0}input[type=search],select{background:#15171c;color:#fff}
+:focus-visible{outline:2px solid #ffc472;outline-offset:3px}#status{font-weight:750}#count{color:#ccc7ba}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:10px;border-bottom:1px solid #393d48;vertical-align:top}th{color:#ffda9a}.missing{color:#ff9d90;font-weight:750}.note{color:#ffdc9e}.ok{color:#9ce6ba}.fine{color:#bfbeba;font-size:.9rem}
+@media(max-width:600px){main{padding:26px 14px}.panel{padding:14px}}
+</style></head><body><main>
+<div class="kicker">PIT TOOLS / FILE CHECK</div><h1>Assetto Corsa Mod Checker</h1>
+<p class="sub">Find common missing car and track files before you launch. Read-only, offline, and no game files are changed.</p>
+<section class="panel" aria-label="Mod scanner">
+<label for="folder"><strong>Choose your Assetto Corsa content folder</strong></label>
+<div class="actions"><input id="folder" type="file" webkitdirectory multiple aria-describedby="picker-hint"><button id="demo" type="button">Try demo</button></div>
+<p id="picker-hint" class="fine">Choose <code>assettocorsa/content</code>, or just <code>cars</code> or <code>tracks</code> for a faster scan.</p>
+<p id="status" role="status">Ready to scan.</p>
+<div class="tools"><label for="search">Find mod</label><input type="search" id="search" placeholder="e.g. shutoko"><label for="filter">Show</label><select id="filter"><option value="all">All mods</option><option value="issues">Findings only</option><option value="cars">Cars</option><option value="tracks">Tracks</option></select><span id="count"></span></div>
+<div class="scroll" id="table" hidden><table><thead><tr><th>Type</th><th>Folder</th><th>Status</th><th>Details</th></tr></thead><tbody id="results"></tbody></table></div>
+</section><p class="fine">A passed check is not a compatibility guarantee. The tool does not validate physics, DLC, Custom Shaders Patch requirements, or game startup.</p>
+</main><script src="scanner.js"></script><script src="app.js"></script></body></html>
